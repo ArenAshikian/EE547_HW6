@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ArXiv Browser{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="container-fluid">
+        <ul>
+            <li><strong>ArXiv Browser</strong></li>
+            <li><a href="{{ url_for('papers_page') }}">Papers</a></li>
+            <li><a href="{{ url_for('search_page') }}">Search</a></li>
+        </ul>
+
+        <ul>
+            <li>
+                <input type="text" id="auth-user" placeholder="Username">
+            </li>
+            <li>
+                <input type="password" id="auth-pass" placeholder="Password">
+            </li>
+            <li>
+                <button id="auth-login">Login</button>
+            </li>
+            <li>
+                <span id="auth-status">Not connected</span>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="container">
+        <p id="stats-box"></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

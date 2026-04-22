@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ paper.title }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ paper.title }}</h1>
+
+    <p>
+        {% if paper.authors %}
+            {{ paper.authors | join(', ') }}
+        {% else %}
+            No authors listed
+        {% endif %}
+    </p>
+
+    <p>{{ paper.published }}</p>
+
+    <p>{{ paper.abstract }}</p>
+
+    <p>
+        {% if paper.categories %}
+            {{ paper.categories | join(', ') }}
+        {% endif %}
+    </p>
+
+    <p>
+        <a href="https://arxiv.org/abs/{{ paper.arxiv_id }}" target="_blank">View on arXiv</a>
+    </p>
+</article>
+{% endblock %}
